@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF0F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avent 2028">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Calendrier de l'Avent 2028</title>
+<meta name="claude:search" content="Calendrier quotidien façon calendrier de l'Avent, en compte à rebours vers 2028. Chaque jour : date, saint, question sur un fait historique avant de le révéler, choix de l'humeur et citation adaptée. Étoiles, grille d'humeurs du mois et trois badges, dans un style pop pastel à stickers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF0F6,#2B2142);--ink:#2A1F3D;--txt:light-dark(#2A1F3D,#FBEFFF);--butter:#FFE27A;--pink:#FF9EC4;--lilac:#C9B6FF;--mint:#9EE6C4;--sky:#A9D6FF;--coral:#FF8F7A;--card:light-dark(#fff,#3A2D57);--line:light-dark(#2A1F3D,#14101F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.sk{background:var(--card);border:2.5px solid var(--line);box-shadow:4px 4px 0 var(--line);border-radius:22px}
+@keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brand{display:flex;flex-direction:column;gap:6px}
+.brand small{font-family:Fredoka;font-weight:600;font-size:17px;line-height:1}
+.yr28{display:flex;gap:5px}
+.yr28 span{display:grid;place-items:center;width:40px;height:46px;border:2.5px solid var(--line);border-radius:10px;box-shadow:3px 3px 0 var(--line);font-family:Fredoka;font-weight:700;font-size:30px;color:var(--ink)}
+.yr28 span:nth-child(1){background:var(--pink);transform:rotate(-4deg)}
+.yr28 span:nth-child(2){background:var(--butter);transform:rotate(3deg)}
+.yr28 span:nth-child(3){background:var(--mint);transform:rotate(-2deg)}
+.yr28 span:nth-child(4){background:var(--sky);transform:rotate(4deg)}
+.chip{display:flex;align-items:center;gap:6px;padding:5px 12px;border:2.5px solid var(--line);border-radius:99px;background:var(--butter);color:var(--ink);font-weight:800;font-size:16px}
+.chip svg{width:20px;height:20px}
+</style>
+<main class="app">
+<header class="top">
+  <div class="brand"><small>Calendrier de l'Avent</small><div class="yr28" aria-label="2028"><span>2</span><span>0</span><span>2</span><span>8</span></div></div>
+  <div class="chip" aria-label="Étoiles gagnées"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#FFC531" stroke="#2A1F3D" stroke-width="2" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--lilac);color:var(--ink);padding:22px 20px 20px;border-radius:30px 30px 30px 8px;overflow:hidden}
+.hero .dow{font-weight:800;font-size:16px}
+.hero h1{font-size:clamp(54px,17vw,76px);font-weight:700;letter-spacing:-1px;margin:2px 0 6px}
+.hero .hey{font-family:Fredoka;font-weight:600;font-size:18px;margin-bottom:10px}
+.hero .saint{font-weight:700;font-size:16px}
+.door{position:absolute;right:18px;top:20px;width:84px;padding:10px 6px 8px;text-align:center;background:var(--butter);border:2.5px solid var(--line);border-radius:40px 40px 12px 12px;box-shadow:3px 3px 0 var(--line);transform:rotate(5deg)}
+.door::after{content:"";position:absolute;right:9px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.door small{display:block;font-weight:800;font-size:12px;line-height:1.1}
+.door b{display:block;font-family:Fredoka;font-weight:700;font-size:36px;line-height:1}
+.road{margin-top:14px}
+.road .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:6px}
+.road .bar{height:14px;border-radius:99px;border:2.5px solid var(--line);background:#fff;overflow:hidden}
+.road .bar span{display:block;height:100%;min-width:10px;background:var(--pink);border-right:2.5px solid var(--line)}
+.gift{margin-top:16px;padding:10px 14px;background:var(--butter);border:2.5px solid var(--line);border-radius:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.gift svg{width:26px;height:26px;flex:none}
+.gift.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+</style>
+<section class="hero sk" aria-labelledby="date">
+  <div class="door"><small>case</small><b id="cn">1</b><small>sur 385</small></div>
+  <div class="hey">Salut Lou-Anne</div>
+  <div class="dow" id="dow">samedi</div>
+  <h1 id="date">12 déc.</h1>
+  <div class="saint">Bonne fête aux <span id="saint">—</span></div>
+  <div class="road"><div class="lbl"><span>Encore <span id="jm">385</span> jours</span><span>2028</span></div><div class="bar"><span id="rb"></span></div></div>
+  <div class="gift" id="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#FFC531" stroke="#2A1F3D" stroke-width="2" stroke-linejoin="round"/></svg><span id="giftTxt">+1 étoile pour ta visite du jour</span></div>
+</section>
+
+<style>
+.view{display:none}.view.on{display:block}
+.blk{margin-top:18px;padding:18px}
+.blk h2{font-size:22px;font-weight:600;margin-bottom:10px}
+.ff{background:var(--mint);color:var(--ink);border-radius:8px 26px 26px 26px}
+.ff .yr{display:inline-block;font-family:Fredoka;font-weight:700;font-size:15px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.ff .q{font-weight:800;font-size:17px;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:50px;padding:10px 14px;text-align:left;border:2.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:800;font-size:16px;box-shadow:3px 3px 0 var(--line);transition:transform .1s}
+.opts button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.opts button.ok{background:var(--butter)}.opts button.ko{background:#FFC9C0;text-decoration:line-through}
+.opts button:disabled{cursor:default}.opts button.dim{opacity:.5}
+.rev{display:none;margin-top:14px;padding-top:14px;border-top:2.5px dashed var(--line)}
+.rev.on{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.rev .res{font-family:Fredoka;font-weight:600;font-size:19px;margin-bottom:6px}
+.rev p{margin:0}
+</style>
+<div class="view on" id="v-today">
+<section class="blk sk ff" aria-labelledby="ffh">
+  <span class="yr" id="ffy">1901</span>
+  <h2 id="ffh">Ce jour-là…</h2>
+  <p class="q" id="qq"></p>
+  <div class="opts" id="opts"></div>
+  <div class="rev" id="rev" aria-live="polite"><div class="res" id="res"></div><p id="fft"></p></div>
+</section>
+
+<style>
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border:2.5px solid transparent;border-radius:18px;background:none;font-weight:800;font-size:13px;transition:transform .15s}
+.mo svg{width:100%;max-width:64px;aspect-ratio:1}
+.mo[aria-pressed=true]{border-color:var(--line);background:var(--bg);transform:translateY(-3px) rotate(-3deg)}
+.quote{margin-top:14px;padding:16px 16px 14px;border-radius:18px;border:2.5px solid var(--line);color:var(--ink);display:none}
+.quote.on{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.quote p{font-family:Fredoka;font-weight:500;font-size:20px;line-height:1.25;margin:0 0 10px}
+.quote small{font-weight:700;font-size:14px;display:block}
+</style>
+<section class="blk sk" aria-labelledby="mdh">
+  <h2 id="mdh">Et toi, aujourd'hui ?</h2>
+  <div class="moods" id="moods"></div>
+  <div class="quote" id="quote" aria-live="polite"><p id="qt"></p><small id="qa"></small></div>
+</section>
+</div>
+
+<style>
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.mh h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dw{text-align:center;font-weight:800;font-size:13px;opacity:.7}
+.cell{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-family:Fredoka;font-weight:600;font-size:14px;background:var(--card);color:var(--txt)}
+.cell.off{border-style:dashed;opacity:.35}
+.cell.empty{border:0;background:none}
+.cell.m{color:var(--ink)}
+.cell.td{box-shadow:0 0 0 3px var(--pink)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-weight:700;font-size:14px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:5px;border:2px solid var(--line);vertical-align:-2px;margin-right:5px}
+</style>
+<div class="view" id="v-month">
+<section class="blk sk" aria-labelledby="mth">
+  <div class="mh"><h2 id="mth">Décembre</h2><span class="f" id="mst"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="leg" id="leg"></div>
+</section>
+</div>
+
+<style>
+.bdg{margin-top:18px;padding:18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;align-items:center}
+.bdg>svg{width:72px;height:72px;grid-row:span 2}
+.bdg h3{font-size:20px;font-weight:600}
+.bdg .sub{font-weight:700;font-size:14px;opacity:.75}
+.bdg.lock>svg{filter:grayscale(1);opacity:.4}
+.bdg .more{grid-column:1/-1;margin-top:10px}
+.cnt{display:inline-block;font-family:Fredoka;font-weight:700;background:var(--butter);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:1px 9px;font-size:14px;margin-left:6px;vertical-align:2px}
+.bar{height:12px;border-radius:99px;border:2px solid var(--line);background:var(--bg);overflow:hidden}
+.bar span{display:block;height:100%}
+.mrow{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:10px;align-items:center;margin-top:8px;font-weight:800}
+.mrow svg{width:34px;height:34px}
+.mrow b{text-align:right;font-family:Fredoka}
+</style>
+<style>
+.tst{position:sticky;top:0;z-index:5;padding:6px 12px;text-align:center;background:var(--ink);color:var(--butter);font-weight:800;font-size:14px}
+.mv{margin-top:18px;padding:18px}
+.mv h3{font-size:20px;font-weight:600}
+.mv p{margin:6px 0 12px;font-size:15px}
+.mv textarea{width:100%;min-height:84px;padding:10px;border:2.5px solid var(--line);border-radius:14px;font:15px/1.4 Nunito,sans-serif;background:var(--bg);color:var(--txt);word-break:break-all;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{min-height:46px;padding:8px 16px;border:2.5px solid var(--line);border-radius:14px;background:var(--butter);color:var(--ink);font-family:Fredoka;font-weight:600;font-size:16px;box-shadow:3px 3px 0 var(--line)}
+.btn.alt{background:#fff}
+.msg{margin-top:10px;font-weight:800;min-height:1.4em}
+</style>
+<div class="view" id="v-badges"><div id="bgs"></div>
+<section class="mv sk" aria-labelledby="mvh">
+  <h3 id="mvh">Changer de téléphone</h3>
+  <p>Copie ton code et garde-le (dans tes notes ou en message). Sur ton nouveau téléphone, colle-le ici pour retrouver tes étoiles, tes humeurs et tes badges.</p>
+  <textarea id="code" aria-label="Code de transfert" placeholder="Ton code apparaît ici, ou colle celui de ton ancien téléphone"></textarea>
+  <div class="btns"><button class="btn" id="cpy">Copier mon code</button><button class="btn alt" id="imp">Utiliser ce code</button></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+</section></div>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}
+.nav div{max-width:428px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;background:var(--ink);border-radius:24px;box-shadow:0 6px 0 rgba(42,31,61,.25);pointer-events:auto}
+.nav button{border:0;background:none;color:#FBEFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Fredoka;font-weight:600;font-size:13px;padding:8px 4px;border-radius:18px;min-height:56px}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{background:var(--butter);color:var(--ink)}
+</style>
+<nav class="nav" aria-label="Sections"><div>
+  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Aujourd'hui</button>
+  <button data-v="month"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>Mon mois</button>
+  <button data-v="badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>Badges</button>
+</div></nav>
+
+<script>
+{
+const MOODS=[
+ {id:'top',l:'Au top',c:'#FFE27A'},
+ {id:'cool',l:'Tranquille',c:'#9EE6C4'},
+ {id:'bof',l:'Pas ouf',c:'#A9D6FF'},
+ {id:'grr',l:'Vénère',c:'#FF8F7A'}];
+const face=id=>{
+ const c=MOODS.find(m=>m.id===id).c,s='stroke="#2A1F3D" stroke-width="3.5" stroke-linecap="round" fill="none"';
+ const f={
+  top:`<path d="M21 31q5-6 10 0M39 31q5-6 10 0" ${s}/><path d="M22 41q13 15 26 0z" fill="#2A1F3D"/><circle cx="17" cy="42" r="4" fill="#FF9EC4"/><circle cx="53" cy="42" r="4" fill="#FF9EC4"/>`,
+  cool:`<circle cx="26" cy="31" r="3.5" fill="#2A1F3D"/><circle cx="44" cy="31" r="3.5" fill="#2A1F3D"/><path d="M25 45q10 4 20 0" ${s}/>`,
+  bof:`<circle cx="26" cy="31" r="3.5" fill="#2A1F3D"/><circle cx="44" cy="31" r="3.5" fill="#2A1F3D"/><path d="M26 48q9-7 18 0" ${s}/><path d="M50 36q3 6 0 8q-3-2 0-8z" fill="#5AA9F0" stroke="#2A1F3D" stroke-width="1.5"/>`,
+  grr:`<path d="M19 24l12 5M51 24l-12 5" ${s}/><circle cx="27" cy="33" r="3.5" fill="#2A1F3D"/><circle cx="43" cy="33" r="3.5" fill="#2A1F3D"/><path d="M25 48q10-6 20 0" ${s}/>`};
+ return `<svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 4c17 0 31 12 31 30 0 19-13 32-31 32S4 53 4 35C4 17 17 4 35 4z" fill="${c}" stroke="#2A1F3D" stroke-width="3"/>${f[id]}</svg>`};
+
+/* Contenu — saints : calendrier Nominis (Conférence des évêques de France). Citations réelles, sources vérifiables. */
+const DAYS={'12-12':{saint:'Corentin',year:1901,
+ q:"Le 12 décembre 1901, un message radio traverse l'Atlantique pour la toute première fois. Qu'est-ce qu'il disait ?",
+ o:["« Hello »","La lettre S en morse","Les premières notes de « God Save the King »"],a:1,
+ fact:"Guglielmo Marconi capte à Terre-Neuve un signal envoyé depuis la Cornouailles, à plus de 3 000 km : trois petits bips, la lettre S en morse. Pas de quoi écrire un roman, mais le monde venait de rétrécir."}};
+const QUOTES={
+ top:[{t:"La vie, c'est comme une bicyclette : il faut avancer pour ne pas perdre l'équilibre.",a:"Albert Einstein, lettre à son fils Eduard, 1930"}],
+ cool:[{t:"Le bonheur n'est pas chose aisée : il est très difficile de le trouver en nous, et impossible de le trouver ailleurs.",a:"Chamfort, Maximes et pensées, 1795"}],
+ bof:[{t:"Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",a:"Albert Camus, L'Été (« Retour à Tipasa »), 1954"}],
+ grr:[{t:"Quand tu es en colère, compte jusqu'à quatre ; quand tu es très en colère, jure.",a:"Mark Twain, Pudd'nhead Wilson, 1894"}]};
+
+const START=new Date(2026,11,12),END=new Date(2027,11,31),Y28=new Date(2028,0,1);
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const md=d=>`${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* mode test : ?test ou ?test&date=2027-03-14 — données séparées */
+const P=new URLSearchParams(location.search),TEST=P.has('test'),SK=TEST?'la28-test':'la28';
+let now=new Date();
+if(TEST&&/^\d{4}-\d{2}-\d{2}$/.test(P.get('date')||'')){const [y,m,d]=P.get('date').split('-').map(Number);now=new Date(y,m-1,d)}
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),tk=key(today);
+let S={open:{},mood:{},quiz:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+if(TEST){const t=document.createElement('div');t.className='tst';t.textContent='Mode test · '+today.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});document.body.prepend(t)}
+const mc=id=>MOODS.find(m=>m.id===id).c;
+
+/* visite du jour */
+const first=!S.open[tk];
+if(today>=START&&today<=END&&first){S.open[tk]=1;save();$('gift').classList.add('pop')}
+if(!first)$('giftTxt').textContent='Étoile du jour gagnée, reviens demain';
+const starCount=()=>Object.keys(S.open).length+Object.values(S.quiz).filter(v=>v===1).length;
+const paint=()=>{$('stars').textContent=starCount()};
+
+/* en-tête */
+$('dow').textContent=today.toLocaleDateString('fr-FR',{weekday:'long'});
+$('date').textContent=today.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+{const left=Math.round((Y28-today)/864e5),n=Math.min(385,Math.max(1,386-left));
+ $('jm').textContent=left;$('cn').textContent=n;$('rb').style.width=(n/385*100)+'%'}
+const D=DAYS[md(today)]||DAYS['12-12'];
+$('saint').textContent=D.saint;$('ffy').textContent=D.year;$('qq').textContent=D.q;$('fft').textContent=D.fact;
+
+/* question puis révélation */
+$('opts').innerHTML=D.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
+const reveal=()=>{const r=S.quiz[tk];if(r===undefined)return;
+ document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;const i=+b.dataset.i;
+  if(i===D.a)b.classList.add('ok');else if(r!==1&&i===S.qpick?.[tk])b.classList.add('ko');else b.classList.add('dim')});
+ $('res').textContent=r===1?'Bien vu ! +1 étoile bonus':'Raté, la bonne réponse est en jaune';
+ $('rev').classList.add('on')};
+document.querySelectorAll('#opts button').forEach(b=>b.addEventListener('click',()=>{if(S.quiz[tk]!==undefined)return;
+ const i=+b.dataset.i;S.quiz[tk]=i===D.a?1:0;S.qpick=Object.assign(S.qpick||{},{[tk]:i});save();reveal();paint();badges()}));
+reveal();
+
+/* humeur */
+$('moods').innerHTML=MOODS.map(m=>`<button class="mo" data-m="${m.id}" aria-pressed="false">${face(m.id)}<span>${m.l}</span></button>`).join('');
+const pick=id=>{S.mood[tk]=id;save();
+ document.querySelectorAll('.mo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===id));
+ const L=QUOTES[id],q=L[today.getDate()%L.length],box=$('quote');
+ $('qt').textContent=q.t;$('qa').textContent=q.a;box.style.background=mc(id);
+ box.classList.remove('on');void box.offsetWidth;box.classList.add('on');month();badges()};
+document.querySelectorAll('.mo').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));
+if(S.mood[tk])pick(S.mood[tk]);
+
+/* mon mois */
+function month(){
+ const y=today.getFullYear(),m=today.getMonth(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7;
+ $('mth').textContent=today.toLocaleDateString('fr-FR',{month:'long'}).replace(/^./,c=>c.toUpperCase());
+ let h=['L','M','M','J','V','S','D'].map(d=>`<div class="dw">${d}</div>`).join('')+'<div class="cell empty"></div>'.repeat(off),got=0,tot=0;
+ for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=key(d),in_=d>=START&&d<=END,mo=S.mood[k];
+  if(in_&&d<=today){tot++;if(S.open[k])got++}
+  h+=`<div class="cell${in_?'':' off'}${mo?' m':''}${k===tk?' td':''}"${mo?` style="background:${mc(mo)}"`:''}>${i}</div>`}
+ $('grid').innerHTML=h;$('mst').textContent=`${got}/${tot} étoiles`;
+ $('leg').innerHTML=MOODS.map(x=>`<span><i style="background:${x.c}"></i>${x.l}</span>`).join('')}
+month();
+
+/* badges : 3 */
+function months(){const out=[];let d=new Date(START);
+ while(d<=END){const y=d.getFullYear(),m=d.getMonth(),last=new Date(y,m+1,0),from=d,to=last>END?END:last;
+  let need=0,got=0;for(let x=new Date(from);x<=to;x.setDate(x.getDate()+1)){need++;if(S.open[key(x)])got++}
+  out.push({y,m,need,got,done:to<today||got===need,cur:today>=from&&today<=to});d=new Date(y,m+1,1)}return out}
+function badges(){
+ const M=months(),perfect=M.filter(x=>x.got===x.need).length,cur=M.find(x=>x.cur)||M[0];
+ const qOk=Object.values(S.quiz).filter(v=>v===1).length,lvl=[10,30,100].find(v=>qOk<v)||100;
+ const counts=MOODS.map(m=>({...m,n:Object.values(S.mood).filter(v=>v===m.id).length})),mx=Math.max(1,...counts.map(c=>c.n)),tot=counts.reduce((a,c)=>a+c.n,0);
+ const curName=new Date(cur.y,cur.m,1).toLocaleDateString('fr-FR',{month:'long'});
+ const ic={moon:'M42 8a25 25 0 1 0 14 40A21 21 0 0 1 42 8z',bolt:'M36 4L12 36h17l-4 24 26-34H33z',cloud:'M18 50h30a12 12 0 0 0 1-24 17 17 0 0 0-32 4 10 10 0 0 0 1 20z'};
+ const sv=(i,c)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${ic[i]}" fill="${c}" stroke="#2A1F3D" stroke-width="3" stroke-linejoin="round"/></svg>`;
+ $('bgs').innerHTML=
+ `<section class="bdg sk${perfect?'':' lock'}">${sv('moon','#C9B6FF')}<h3>Mois parfait${perfect?`<span class="cnt">×${perfect}</span>`:''}</h3>
+   <div class="sub">Toutes les étoiles d'un mois</div>
+   <div class="more"><div class="sub" style="margin-bottom:6px">En ${curName} : ${cur.got}/${cur.need}</div><div class="bar"><span style="width:${Math.round(cur.got/cur.need*100)}%;background:#C9B6FF"></span></div></div></section>`+
+ `<section class="bdg sk${qOk>=10?'':' lock'}">${sv('bolt','#9EE6C4')}<h3>Cerveau en feu${qOk>=10?`<span class="cnt">${qOk>=100?'niveau 3':qOk>=30?'niveau 2':'niveau 1'}</span>`:''}</h3>
+   <div class="sub">${qOk} bonne${qOk>1?'s':''} réponse${qOk>1?'s':''} au quiz</div>
+   <div class="more"><div class="sub" style="margin-bottom:6px">Prochain palier : ${lvl}</div><div class="bar"><span style="width:${Math.min(100,Math.round(qOk/lvl*100))}%;background:#9EE6C4"></span></div></div></section>`+
+ `<section class="bdg sk">${sv('cloud','#A9D6FF')}<h3>Météo intérieure</h3>
+   <div class="sub">${tot} humeur${tot>1?'s':''} notée${tot>1?'s':''} depuis le début</div>
+   <div class="more">${counts.map(c=>`<div class="mrow">${face(c.id)}<div class="bar"><span style="width:${Math.round(c.n/mx*100)}%;background:${c.c}"></span></div><b>${c.n}</b></div>`).join('')}</div></section>`}
+badges();paint();
+
+/* code de transfert : 1 caractère par jour (visite + humeur + quiz) */
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',NDAYS=385,dayK=i=>key(new Date(2026,11,12+i)),MI=['top','cool','bof','grr'];
+const encode=()=>{let s='';for(let i=0;i<NDAYS;i++){const k=dayK(i),mo=MI.indexOf(S.mood[k])+1,q=S.quiz[k]===undefined?0:S.quiz[k]===1?1:2;
+ s+=AL[(S.open[k]?1:0)+2*mo+10*q]}return 'LA28-'+s.replace(/A+$/,'')};
+const decode=c=>{c=c.trim().toUpperCase().replace(/\s/g,'');if(!c.startsWith('LA28-'))return null;c=c.slice(5);
+ const N={open:{},mood:{},quiz:{}};for(let i=0;i<c.length&&i<NDAYS;i++){const v=AL.indexOf(c[i]);if(v<0||v>29)return null;
+ const k=dayK(i);if(v&1)N.open[k]=1;const mo=Math.floor(v/2)%5;if(mo)N.mood[k]=MI[mo-1];const q=Math.floor(v/10);if(q)N.quiz[k]=q===1?1:0}return N};
+let armed=false;
+$('cpy').addEventListener('click',async()=>{const c=encode();$('code').value=c;
+ try{await navigator.clipboard.writeText(c);$('msg').textContent='Code copié. Garde-le bien.'}catch(e){$('code').select();$('msg').textContent='Code affiché : sélectionne-le et copie-le.'}});
+$('imp').addEventListener('click',()=>{const N=decode($('code').value);
+ if(!N){$('msg').textContent='Ce code ne marche pas. Vérifie qu’il commence par LA28- et qu’il est complet.';armed=false;return}
+ if(!armed){armed=true;$('imp').textContent='Oui, remplacer mes données';$('msg').textContent=`Code valide : ${Object.keys(N.open).length} visites. Appuie encore pour remplacer ce qu’il y a sur ce téléphone.`;return}
+ S=N;save();location.reload()});
+
+/* navigation */
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
+ window.scrollTo({top:0,behavior:'smooth'})}));
+}
+</script>
+</body>
+</html>
