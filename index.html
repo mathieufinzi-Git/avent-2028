@@ -111,11 +111,17 @@ button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
 .quote.on{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .quote p{font-family:Fredoka;font-weight:500;font-size:20px;line-height:1.25;margin:0 0 10px}
 .quote small{font-weight:700;font-size:14px;display:block}
+.quote .tag{display:inline-block;font-weight:800;font-size:13px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:1px 9px;margin-bottom:8px}
+.mo:disabled{cursor:default;opacity:.35}
+.mo.bon{border-color:var(--line);border-style:dashed}
+.hint{margin:12px 0 0;font-weight:700;font-size:14px;opacity:.8;min-height:1.2em}
 </style>
 <section class="blk sk" aria-labelledby="mdh">
   <h2 id="mdh">Et toi, aujourd'hui ?</h2>
   <div class="moods" id="moods"></div>
+  <p class="hint" id="hint">Choisis ton humeur pour découvrir ta citation du jour.</p>
   <div class="quote" id="quote" aria-live="polite"><p id="qt"></p><small id="qa"></small></div>
+  <div class="quote" id="quote2" aria-live="polite"><span class="tag" id="qb"></span><p id="qt2"></p><small id="qa2"></small></div>
 </section>
 </div>
 
@@ -250,20 +256,31 @@ reveal();
 
 /* humeur */
 $('moods').innerHTML=MOODS.map(m=>`<button class="mo" data-m="${m.id}" aria-pressed="false">${face(m.id)}<span>${m.l}</span></button>`).join('');
-const pick=id=>{S.mood[tk]=id;save();
- document.querySelectorAll('.mo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===id));
- S.qd=S.qd||{};S.qd[tk]=S.qd[tk]||{};
+/* 1re humeur choisie = humeur du jour ; puis 1 citation bonus d'une autre humeur */
+S.bonus=S.bonus||{};
+const quoteFor=id=>{S.qd=S.qd||{};S.qd[tk]=S.qd[tk]||{};
  let q=QS.find(x=>x.id===S.qd[tk][id]);
  if(!q){const used=new Set(Object.values(S.qd).flatMap(o=>Object.values(o)));
   const NEAR={top:['top','cool','bof','grr'],cool:['cool','top','bof','grr'],bof:['bof','cool','grr','top'],grr:['grr','bof','cool','top']};
   for(const m of NEAR[id]){q=QS.find(x=>x.m.includes(m)&&!used.has(x.id));if(q)break}
   q=q||QS[((dIdx%QS.length)+QS.length)%QS.length];
   if(q){S.qd[tk][id]=q.id;save()}}
- const box=$('quote');if(!q)return;
- $('qt').textContent=q.t;$('qa').textContent=q.a;box.style.background=mc(id);
- box.classList.remove('on');void box.offsetWidth;box.classList.add('on');month();badges()};
+ return q};
+const show=(box,q,id,anim)=>{if(!q)return;box.querySelector('p').textContent=q.t;box.querySelector('small').textContent=q.a;box.style.background=mc(id);
+ box.classList.remove('on');if(anim)void box.offsetWidth;box.classList.add('on')};
+const lbl=id=>MOODS.find(m=>m.id===id).l;
+const renderMood=anim=>{const m=S.mood[tk],bo=S.bonus[tk];
+ document.querySelectorAll('.mo').forEach(b=>{const id=b.dataset.m;b.setAttribute('aria-pressed',id===m);b.classList.toggle('bon',id===bo);b.disabled=!!(m&&bo&&id!==m&&id!==bo)});
+ if(!m)return;
+ show($('quote'),quoteFor(m),m,anim==='main');
+ if(bo){$('qb').textContent='Bonus · '+lbl(bo);show($('quote2'),quoteFor(bo),bo,anim==='bonus');$('hint').textContent='Reviens demain pour de nouvelles citations !'}
+ else $('hint').textContent='Bonus : touche une autre humeur pour découvrir une citation de plus.'};
+const pick=id=>{const m=S.mood[tk];
+ if(!m){S.mood[tk]=id;save();renderMood('main');month();badges();return}
+ if(id===m||S.bonus[tk])return;
+ S.bonus[tk]=id;save();renderMood('bonus')};
 document.querySelectorAll('.mo').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));
-if(S.mood[tk])pick(S.mood[tk]);
+renderMood();
 
 /* mon mois */
 function month(){
