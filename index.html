@@ -255,7 +255,9 @@ const pick=id=>{S.mood[tk]=id;save();
  S.qd=S.qd||{};S.qd[tk]=S.qd[tk]||{};
  let q=QS.find(x=>x.id===S.qd[tk][id]);
  if(!q){const used=new Set(Object.values(S.qd).flatMap(o=>Object.values(o)));
-  q=QS.find(x=>x.m.includes(id)&&!used.has(x.id))||QS.find(x=>!used.has(x.id))||QS[((dIdx%QS.length)+QS.length)%QS.length];
+  const NEAR={top:['top','cool','bof','grr'],cool:['cool','top','bof','grr'],bof:['bof','cool','grr','top'],grr:['grr','bof','cool','top']};
+  for(const m of NEAR[id]){q=QS.find(x=>x.m.includes(m)&&!used.has(x.id));if(q)break}
+  q=q||QS[((dIdx%QS.length)+QS.length)%QS.length];
   if(q){S.qd[tk][id]=q.id;save()}}
  const box=$('quote');if(!q)return;
  $('qt').textContent=q.t;$('qa').textContent=q.a;box.style.background=mc(id);
