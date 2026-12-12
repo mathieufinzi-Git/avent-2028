@@ -242,6 +242,8 @@ const D=CAL[tk];
 if(D){$('saint').textContent=D.f;$('ffy').textContent=D.y;$('qq').textContent=D.q;$('fft').textContent=D.t;
  const r=((dIdx%3)+3)%3*2%3+1,order=[0,1,2].map(i=>(i+r)%3);
  $('opts').innerHTML=order.map(i=>`<button data-i="${i}">${D.o[i]}</button>`).join('');
+}else if(today>END){$('saint').textContent='Bonne année 2028 !';$('giftTxt').textContent='Le calendrier est terminé';
+ setTimeout(()=>{document.querySelector('.ff').innerHTML='<h2>Bravo !</h2><p>Le calendrier est terminé : tu as gagné '+starCount()+' étoiles en tout. Bonne année 2028, Lou-Anne !</p>'},0)
 }else{$('saint').textContent='';document.querySelector('.ff').innerHTML='<h2>Ce jour-là…</h2><p>L\u2019anecdote de ce jour arrive bientôt. Reviens demain !</p>'}
 
 /* question puis révélation (la bonne réponse est l'option 0) */
