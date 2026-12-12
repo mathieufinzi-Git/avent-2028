@@ -9,6 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
+<script src="content.js"></script>
 <title>Calendrier de l'Avent 2028</title>
 <meta name="claude:search" content="Calendrier quotidien façon calendrier de l'Avent, en compte à rebours vers 2028. Chaque jour : date, saint, question sur un fait historique avant de le révéler, choix de l'humeur et citation adaptée. Étoiles, grille d'humeurs du mois et trois badges, dans un style pop pastel à stickers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +71,7 @@ button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
   <div class="hey">Salut Lou-Anne</div>
   <div class="dow" id="dow">samedi</div>
   <h1 id="date">12 déc.</h1>
-  <div class="saint">Bonne fête aux <span id="saint">—</span></div>
+  <div class="saint" id="saint"></div>
   <div class="road"><div class="lbl"><span>Encore <span id="jm">385</span> jours</span><span>2028</span></div><div class="bar"><span id="rb"></span></div></div>
   <div class="gift" id="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#FFC531" stroke="#2A1F3D" stroke-width="2" stroke-linejoin="round"/></svg><span id="giftTxt">+1 étoile pour ta visite du jour</span></div>
 </section>
@@ -203,17 +204,6 @@ const face=id=>{
   grr:`<path d="M19 24l12 5M51 24l-12 5" ${s}/><circle cx="27" cy="33" r="3.5" fill="#2A1F3D"/><circle cx="43" cy="33" r="3.5" fill="#2A1F3D"/><path d="M25 48q10-6 20 0" ${s}/>`};
  return `<svg viewBox="0 0 70 70" aria-hidden="true"><path d="M35 4c17 0 31 12 31 30 0 19-13 32-31 32S4 53 4 35C4 17 17 4 35 4z" fill="${c}" stroke="#2A1F3D" stroke-width="3"/>${f[id]}</svg>`};
 
-/* Contenu — saints : calendrier Nominis (Conférence des évêques de France). Citations réelles, sources vérifiables. */
-const DAYS={'12-12':{saint:'Corentin',year:1901,
- q:"Le 12 décembre 1901, un message radio traverse l'Atlantique pour la toute première fois. Qu'est-ce qu'il disait ?",
- o:["« Hello »","La lettre S en morse","Les premières notes de « God Save the King »"],a:1,
- fact:"Guglielmo Marconi capte à Terre-Neuve un signal envoyé depuis la Cornouailles, à plus de 3 000 km : trois petits bips, la lettre S en morse. Pas de quoi écrire un roman, mais le monde venait de rétrécir."}};
-const QUOTES={
- top:[{t:"La vie, c'est comme une bicyclette : il faut avancer pour ne pas perdre l'équilibre.",a:"Albert Einstein, lettre à son fils Eduard, 1930"}],
- cool:[{t:"Le bonheur n'est pas chose aisée : il est très difficile de le trouver en nous, et impossible de le trouver ailleurs.",a:"Chamfort, Maximes et pensées, 1795"}],
- bof:[{t:"Au milieu de l'hiver, j'apprenais enfin qu'il y avait en moi un été invincible.",a:"Albert Camus, L'Été (« Retour à Tipasa »), 1954"}],
- grr:[{t:"Quand tu es en colère, compte jusqu'à quatre ; quand tu es très en colère, jure.",a:"Mark Twain, Pudd'nhead Wilson, 1894"}]};
-
 const START=new Date(2026,11,12),END=new Date(2027,11,31),Y28=new Date(2028,0,1);
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const md=d=>`${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -241,25 +231,33 @@ $('dow').textContent=today.toLocaleDateString('fr-FR',{weekday:'long'});
 $('date').textContent=today.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 {const left=Math.round((Y28-today)/864e5),n=Math.min(385,Math.max(1,386-left));
  $('jm').textContent=left;$('cn').textContent=n;$('rb').style.width=(n/385*100)+'%'}
-const D=DAYS[md(today)]||DAYS['12-12'];
-$('saint').textContent=D.saint;$('ffy').textContent=D.year;$('qq').textContent=D.q;$('fft').textContent=D.fact;
+const CAL=window.CAL||{},QS=window.QUOTES||[],dIdx=Math.round((today-START)/864e5);
+const D=CAL[tk];
+if(D){$('saint').textContent=D.f;$('ffy').textContent=D.y;$('qq').textContent=D.q;$('fft').textContent=D.t;
+ const r=((dIdx%3)+3)%3*2%3+1,order=[0,1,2].map(i=>(i+r)%3);
+ $('opts').innerHTML=order.map(i=>`<button data-i="${i}">${D.o[i]}</button>`).join('');
+}else{$('saint').textContent='';document.querySelector('.ff').innerHTML='<h2>Ce jour-là…</h2><p>L\u2019anecdote de ce jour arrive bientôt. Reviens demain !</p>'}
 
-/* question puis révélation */
-$('opts').innerHTML=D.o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('');
-const reveal=()=>{const r=S.quiz[tk];if(r===undefined)return;
+/* question puis révélation (la bonne réponse est l'option 0) */
+const reveal=()=>{const r=S.quiz[tk];if(!D||r===undefined)return;
  document.querySelectorAll('#opts button').forEach(b=>{b.disabled=true;const i=+b.dataset.i;
-  if(i===D.a)b.classList.add('ok');else if(r!==1&&i===S.qpick?.[tk])b.classList.add('ko');else b.classList.add('dim')});
+  if(i===0)b.classList.add('ok');else if(r!==1&&i===S.qpick?.[tk])b.classList.add('ko');else b.classList.add('dim')});
  $('res').textContent=r===1?'Bien vu ! +1 étoile bonus':'Raté, la bonne réponse est en jaune';
  $('rev').classList.add('on')};
 document.querySelectorAll('#opts button').forEach(b=>b.addEventListener('click',()=>{if(S.quiz[tk]!==undefined)return;
- const i=+b.dataset.i;S.quiz[tk]=i===D.a?1:0;S.qpick=Object.assign(S.qpick||{},{[tk]:i});save();reveal();paint();badges()}));
+ const i=+b.dataset.i;S.quiz[tk]=i===0?1:0;S.qpick=Object.assign(S.qpick||{},{[tk]:i});save();reveal();paint();badges()}));
 reveal();
 
 /* humeur */
 $('moods').innerHTML=MOODS.map(m=>`<button class="mo" data-m="${m.id}" aria-pressed="false">${face(m.id)}<span>${m.l}</span></button>`).join('');
 const pick=id=>{S.mood[tk]=id;save();
  document.querySelectorAll('.mo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===id));
- const L=QUOTES[id],q=L[today.getDate()%L.length],box=$('quote');
+ S.qd=S.qd||{};S.qd[tk]=S.qd[tk]||{};
+ let q=QS.find(x=>x.id===S.qd[tk][id]);
+ if(!q){const used=new Set(Object.values(S.qd).flatMap(o=>Object.values(o)));
+  q=QS.find(x=>x.m.includes(id)&&!used.has(x.id))||QS.find(x=>!used.has(x.id))||QS[((dIdx%QS.length)+QS.length)%QS.length];
+  if(q){S.qd[tk][id]=q.id;save()}}
+ const box=$('quote');if(!q)return;
  $('qt').textContent=q.t;$('qa').textContent=q.a;box.style.background=mc(id);
  box.classList.remove('on');void box.offsetWidth;box.classList.add('on');month();badges()};
 document.querySelectorAll('.mo').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));
